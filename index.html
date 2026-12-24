@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JVG Saathi</title>
+<meta name="description" content="Your payslips &amp; documents – anytime, anywhere.">
+<meta name="theme-color" content="#1E1B4B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=3">
+</head><body>
+<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><b>JVG Saathi</b><small id="tag">Your payslips &amp; documents – anytime, anywhere.</small></div></div><nav id="nav"></nav></header>
+<main id="app"><div class="loading"><div class="spin"></div></div></main>
+<div id="modal" hidden role="dialog" aria-modal="true"><div class="mbox"><button id="mx" aria-label="Close">✕</button><div id="mbody"></div></div></div>
+<div id="toast" role="status"></div><div id="print"></div>
+<script src="config.js?v=3"></script>
+<script src="lib/supabase.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="js/lang.js?v=3"></script>
+<script src="js/core.js?v=3"></script>
+<script src="js/letters.js?v=3"></script>
+<script src="js/me.js?v=3"></script>
+<script src="js/control.js?v=3"></script>
+<script src="js/ops.js?v=3"></script>
+<script src="js/dash.js?v=3"></script>
+<script>SA.boot();</script>
+</body></html>
