@@ -1,13 +1,13 @@
 {
   "name": "JVG Saathi",
   "short_name": "JVG Saathi",
-  "description": "Your payslips & documents – anytime, anywhere.",
+  "description": "Attendance, leave, payslips. All in one place.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1E1B4B",
-  "theme_color": "#1E1B4B",
+  "background_color": "#2E0619",
+  "theme_color": "#2E0619",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

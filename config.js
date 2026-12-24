@@ -4,5 +4,3 @@ window.SAATHI = {
   login: 'email',
   appLink: 'https://jvg-consulting.github.io/saathi/'
 };
-
-

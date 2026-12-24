@@ -101,7 +101,7 @@
       };
       $('#ad').onclick = function () { form(); }; $$('[data-e]').forEach(function (b) { b.onclick = function () { form(r[+b.getAttribute('data-e')]); }; });
       $$('[data-p]').forEach(function (b) { b.onclick = function () { var s = r[+b.getAttribute('data-p')]; A.poster({ title: 'Punch IN / OUT here', sub: s.name + ' · ' + A.coName(s.company), qr: 'JVGSITE:' + s.qr_token, foot: 'Open JVG Saathi → Punch → scan this code', lines: ['यहाँ स्कैन करके हाज़िरी लगाएँ', 'ఇక్కడ స్కాన్ చేసి హాజరు వేయండి'] }); }; });
-      $('#dp').onclick = function () { var l = A.CFG.appLink || location.href.split(/[?#]/)[0]; A.poster({ title: 'JVG Saathi', sub: 'Your payslips & documents – anytime, anywhere.', qr: l, foot: A.mode === 'email' ? 'Scan · sign in with your e-mail' : 'Scan · sign in with your mobile number', lines: (A.mode === 'email' ? ['स्कैन करें और अपने ई-मेल से साइन इन करें', 'స్కాన్ చేసి మీ ఇ-మెయిల్‌తో సైన్ ఇన్ అవ్వండి'] : ['स्कैन करें और अपने मोबाइल नंबर से साइन इन करें', 'స్కాన్ చేసి మీ మొబైల్ నంబర్‌తో సైన్ ఇన్ అవ్వండి']).concat([l]) }); };
+      $('#dp').onclick = function () { var l = A.CFG.appLink || location.href.split(/[?#]/)[0]; A.poster({ title: 'JVG Saathi', sub: 'Attendance, leave, payslips. All in one place.', qr: l, foot: A.mode === 'email' ? 'Scan · sign in with your e-mail' : 'Scan · sign in with your mobile number', lines: (A.mode === 'email' ? ['स्कैन करें और अपने ई-मेल से साइन इन करें', 'స్కాన్ చేసి మీ ఇ-మెయిల్‌తో సైన్ ఇన్ అవ్వండి'] : ['स्कैन करें और अपने मोबाइल नंबर से साइन इन करें', 'స్కాన్ చేసి మీ మొబైల్ నంబర్‌తో సైన్ ఇన్ అవ్వండి']).concat([l]) }); };
     });
   }
   function shifts() {

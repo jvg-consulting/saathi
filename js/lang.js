@@ -154,6 +154,7 @@ Unit|यूनिट|యూనిట్
 Post|पद|పోస్టు
 Joined|जॉइन किया|జాయిన్ అయ్యారు
 Bank account number|बैंक खाता नंबर|బ్యాంక్ ఖాతా నంబర్
+ID card|ID कार्ड|ID కార్డు
 My ID card|मेरा ID कार्ड|నా ID కార్డు
 JVG ID card|JVG ID कार्ड|JVG ID కార్డు
 Change my details|मेरी जानकारी बदलें|నా వివరాలు మార్చండి

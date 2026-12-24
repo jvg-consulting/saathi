@@ -17,7 +17,7 @@
     var w = (W - L - R) / Math.max(1, xs.length - 1); xs.forEach(function (x, i) { g += '<rect class="hit" tabindex="0" x="' + (X(i) - w / 2) + '" y="' + T + '" width="' + w + '" height="' + (H - T - B) + '" data-tip="' + esc(x + ' – ' + series.map(function (s) { return s.name + ' ' + fmt(s.v[i]); }).join(', ')) + '"/>'; });
     return (series.length > 1 ? '<div class="lg">' + series.map(function (s) { return '<span><i style="background:' + s.color + '"></i>' + esc(s.name) + '</span>'; }).join('') + '</div>' : '') + '<svg class="lc" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(series.map(function (s) { return s.name; }).join(', ')) + '">' + g + '</svg>';
   };
-  var VIO = '#6D28D9', AMB = '#D97706', num = function (n) { return (+n || 0).toLocaleString('en-IN'); };
+  var VIO = '#2563EB', AMB = '#D97706', num = function (n) { return (+n || 0).toLocaleString('en-IN'); };
   var LV = [['company', 'Company'], ['dept', 'Department'], ['section', 'Section'], ['unit', 'Unit'], ['sub_unit', 'Sub-unit'], ['shift_code', 'Shift'], ['person', 'Person']];
   var D = { path: [], mon: null, by: 'heads', tr: '', from: null, to: null };
   A.panes.dash = function () {

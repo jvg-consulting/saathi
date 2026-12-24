@@ -32,7 +32,7 @@
     return Promise.all([A.lib('jspdf.umd.min.js'), A.company(), getLogo()]).then(function (r) {
       var co = r[1], d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), X = 20, W = 170, y = 0, BOT = 276;
       var cl = function (s) { return String(s).replace(/₹\s?/g, 'Rs. ').replace(/[–—]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/·/g, '|').replace(/✔ /g, ''); };
-      var head = function () { d.addImage(r[2], 'PNG', X, 10, 26, 20); d.setFont('helvetica', 'bold'); d.setFontSize(13.5); d.setTextColor(30, 27, 75); d.text(cl(co.name), X + 32, 18); d.setFont('helvetica', 'normal'); d.setFontSize(9); d.setTextColor(80); d.text(cl(co.address || ''), X + 32, 23.5); d.setDrawColor(49, 46, 129); d.setLineWidth(.6); d.line(X, 33, X + W, 33); d.setTextColor(20); y = 42; };
+      var head = function () { d.addImage(r[2], 'PNG', X, 10, 26, 20); d.setFont('helvetica', 'bold'); d.setFontSize(13.5); d.setTextColor(46, 6, 25); d.text(cl(co.name), X + 32, 18); d.setFont('helvetica', 'normal'); d.setFontSize(9); d.setTextColor(80); d.text(cl(co.address || ''), X + 32, 23.5); d.setDrawColor(110, 11, 53); d.setLineWidth(.6); d.line(X, 33, X + W, 33); d.setTextColor(20); y = 42; };
       var need = function (h) { if (y + h > BOT) { d.addPage(); head(); } };
       var para = function (t, x, w, o) { o = o || {}; d.setFont('helvetica', o.b ? 'bold' : 'normal'); d.setFontSize(o.s || 10.5); var ls = d.splitTextToSize(cl(t), w); ls.forEach(function (l, i) { need(5); d.setFont('helvetica', o.b ? 'bold' : 'normal'); d.setFontSize(o.s || 10.5); d.text(l, o.c ? X + W / 2 : x, y, o.c ? { align: 'center' } : i < ls.length - 1 && !o.nj ? { align: 'justify', maxWidth: w } : undefined); y += 5; }); };
       head();

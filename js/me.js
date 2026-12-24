@@ -86,10 +86,13 @@
 
   /* ================================================================== employee */
   var E = { tab: 'home', mon: null };
+  // signs of the functions – every function keeps one colour everywhere (colours are in app.css)
+  var SIGN = { home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', att: 'M12 3a9 9 0 100 18 9 9 0 000-18M8 12l3 3 5-6', leave: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', pay: 'M6 3h9l4 4v14H6zM9 11h7M9 15h7', let: 'M3 6h18v13H3zM3 7l9 7 9-7', adv: 'M7 5h10M7 9h10M9 5c6 0 6 8 0 8H7l7 7', id: 'M3 5h18v14H3zM8.500 9a1.800 1.800 0 100 3.600 1.800 1.800 0 000-3.600M6 16c.5-2 4.500-2 5 0M14 10h4M14 14h4', fix: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', duty: 'M4 6h16v10H4zM4 11h16M8 16v3M16 16v3', late: 'M12 4a8 8 0 100 16 8 8 0 000-16M12 8v4l3 2', doc: 'M6 3h9l4 4v14H6zM12.500 10v6M9.500 13h6', exit: 'M10 4H5v16h5M14 8l5 4-5 4M19 12H9', req: 'M4 5h16v11H9l-5 4z', me: 'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c0-8 16-8 16 0' };
+  var svg = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + SIGN[k] + '"/></svg>'; }, fi = function (k, c) { return '<span class="fi c-' + (c || k) + '">' + svg(k) + '</span>'; };
   function employee() {
     A.topNav(); document.body.classList.add('hasbar'); var left = S.person.status === 'Left'; if (left && (E.tab === 'home' || E.tab === 'att')) E.tab = 'pay';
-    var tabs = [['home', '🏠', 'Home'], ['att', '📅', 'Attendance'], ['req', '✋', 'Requests'], ['pay', '📄', 'Payslips'], ['me', '👤', 'Me']].filter(function (x) { return !left || ['req', 'pay', 'me'].indexOf(x[0]) >= 0; });
-    A.app.innerHTML = '<div id="ep"></div><div class="tabbar">' + tabs.map(function (x) { return '<button data-et="' + x[0] + '" class="' + (E.tab === x[0] ? 'on' : '') + '"' + (E.tab === x[0] ? ' aria-current="page"' : '') + '><i>' + x[1] + '</i>' + te(x[2]) + '</button>'; }).join('') + '</div>';
+    var tabs = [['home', 'home', 'Home'], ['att', 'att', 'Attendance'], ['req', 'leave', 'Requests'], ['pay', 'pay', 'Payslips'], ['me', 'id', 'Me']].filter(function (x) { return !left || ['req', 'pay', 'me'].indexOf(x[0]) >= 0; });
+    A.app.innerHTML = '<div id="ep"></div><div class="tabbar">' + tabs.map(function (x) { return '<button data-et="' + x[0] + '" class="c-' + x[1] + (E.tab === x[0] ? ' on' : '') + '"' + (E.tab === x[0] ? ' aria-current="page"' : '') + '><i>' + svg(x[0]) + '</i>' + te(x[2]) + '</button>'; }).join('') + '</div>';
     $$('[data-et]').forEach(function (b) { b.onclick = function () { A.stopCam(); E.tab = b.getAttribute('data-et'); employee(); window.scrollTo(0, 0); }; });
     $('#ep').innerHTML = A.spin;
     ({ home: home, att: attendance, req: requests, pay: payDocs, me: mePage })[E.tab]().catch(function (e) { $('#ep').innerHTML = '<div class="card"><p class="err">' + esc(A.msg(e)) + '</p><button class="btn" id="rt">' + te('Try again') + '</button></div>'; $('#rt').onclick = employee; });
@@ -98,14 +101,14 @@
   function home() {
     return monthOf(A.month()).then(function (m) {
       var p = S.person, pl = (m.plan || [])[0] || {}, L = m.last, isIn = L && L.kind === 'in' && Date.now() - new Date(L.at) < 20 * 3600e3, r = m.rules, td = (m.summary.days || {})[+A.today().slice(8)], noP = r.punch_method === 'No punch', s = m.summary;
-      $('#ep').innerHTML = '<div class="card"><h1>' + te('Hello') + ', ' + esc(p.name.split(' ')[0]) + '</h1><p class="sub" style="margin:0">' + esc([p.jvg_id || p.emp_code, p.post, p.company, p.unit].filter(Boolean).join(' · ')) + '</p></div>' +
+      $('#ep').innerHTML = '<div class="hero2"><h1>' + te('Hello') + ', ' + esc(p.name.split(' ')[0]) + '</h1><p>' + esc([p.jvg_id || p.emp_code, p.post, p.company, p.unit].filter(Boolean).join(' · ')) + '</p></div>' +
         '<div class="card punch ' + (isIn ? 'in' : '') + '"><div class="clock" id="clk"></div><p>' + (pl.kind === 'work' ? te('Today’s shift') + ' <b>' + esc(pl.shift_code) + '</b> · ' + esc(A.tm(pl.s_start) + ' – ' + A.tm(pl.s_end)) : te(pl.kind === 'PH' ? 'Today is a holiday' : 'Today is your weekly off')) + '</p>' +
         (noP ? '<p class="sub">' + te('Your attendance is marked at the factory.') + '</p>' : '<button class="pbtn" id="pun">' + te(isIn ? 'Punch OUT' : 'Punch IN') + '</button><p class="sub">' + (isIn ? te('In since') + ' <b>' + esc(A.tm(L.at)) + '</b>' : td && td.i ? te('In') + ' <b>' + esc(td.i) + '</b> · ' + te('Out') + ' <b>' + esc(td.u || '–') + '</b>' : te('You are not in yet.')) + '</p>') + '<video id="pv" playsinline hidden></video></div>' +
+        '<div class="fgridx">' + [['att', 'Attendance'], ['leave', 'Leave'], ['pay', 'Payslips'], ['let', 'Letters'], r.advance === 'Allowed' ? ['adv', 'Advance'] : ['fix', 'Correct attendance'], ['id', 'ID card']].map(function (x) { return '<button class="fx1" data-go="' + x[0] + '">' + fi(x[0]) + te(x[1]) + '</button>'; }).join('') + '</div>' +
         '<div class="kpis k3"><div class="kpi"><small>' + te('Days to pay') + '</small><b>' + s.payable + '</b></div><div class="kpi"><small>' + te('Late') + '</small><b>' + s.lates + '</b></div><div class="kpi"><small>' + te('OT hours') + '</small><b>' + s.ot_hours + '</b></div><div class="kpi"><small>' + te('Leave left') + '</small><b>' + m.leave.left + '</b></div>' + '</div>' +
-        '<div class="card"><h2>' + te('Quick requests') + '</h2><div class="grid">' + reqTypes(r).slice(0, 4).map(function (x) { return '<button class="tile" data-rq="' + x[0] + '"><i>' + x[1] + '</i>' + te(x[0]) + '</button>'; }).join('') + '</div></div>' +
         '<div class="card"><h2>' + te('Next 7 days') + '</h2><div class="wk">' + (m.plan || []).map(function (d) { return '<div class="' + d.kind + '"><small>' + esc(new Date(d.day + 'T12:00:00Z').toLocaleDateString(A.lang() === 'en' ? 'en-IN' : A.lang() + '-IN', { weekday: 'short' })) + '</small><b>' + d.day.slice(8) + '</b><span>' + esc(d.kind === 'work' ? d.shift_code : d.kind) + '</span></div>'; }).join('') + '</div></div>';
       var tick = function () { var c = $('#clk'); if (!c) return; c.textContent = A.tm(new Date()); setTimeout(tick, 5000); }; tick();
-      rqWire();
+      $$('[data-go]').forEach(function (b) { b.onclick = function () { var g = b.getAttribute('data-go'), rq = { leave: 'Leave', adv: 'Advance', fix: 'Correct attendance' }[g]; if (rq) return ask(rq); E.go = g; E.tab = { att: 'att', pay: 'pay', let: 'pay', id: 'me' }[g]; A.stopCam(); employee(); window.scrollTo(0, 0); }; });
       if ($('#pun')) $('#pun').onclick = function () { punch(isIn ? 'out' : 'in', r.punch_method, this); };
     });
   }
@@ -129,8 +132,8 @@
     E.mon = E.mon || A.month();
     return monthOf(E.mon).then(function (m) {
       var e = m.estimate;
-      $('#ep').innerHTML = '<div class="card"><div class="row nowrap top0"><h2>📅 ' + te('My attendance') + '</h2><select id="mon" aria-label="Month" style="max-width:180px">' + A.monthOpts(6, E.mon) + '</select></div>' + A.calendar(E.mon, m.summary.days) + '<p class="sub">' + te('Tap a day to see the times or to ask for a correction.') + '</p>' + A.sumTable(m.summary) + '</div>' +
-        '<div class="card"><h2>🌴 ' + te('Leave') + '</h2><p>' + te('Credited') + ' <b>' + m.leave.credited + '</b> · ' + te('Used') + ' <b>' + m.leave.used + '</b> · ' + te('Left') + ' <b>' + m.leave.left + '</b></p></div>' +
+      $('#ep').innerHTML = '<div class="card"><div class="row nowrap top0"><h2>' + fi('att') + te('My attendance') + '</h2><select id="mon" aria-label="Month" style="max-width:180px">' + A.monthOpts(6, E.mon) + '</select></div>' + A.calendar(E.mon, m.summary.days) + '<p class="sub">' + te('Tap a day to see the times or to ask for a correction.') + '</p>' + A.sumTable(m.summary) + '</div>' +
+        '<div class="card"><h2>' + fi('leave') + te('Leave') + '</h2><p>' + te('Credited') + ' <b>' + m.leave.credited + '</b> · ' + te('Used') + ' <b>' + m.leave.used + '</b> · ' + te('Left') + ' <b>' + m.leave.left + '</b></p></div>' +
         (e ? '<div class="card"><h2>₹ ' + te('Salary so far (estimate)') + '</h2><table class="kv"><tr><td>' + te('Earned gross') + '</td><td class="n">' + A.inr(e.earned) + '</td></tr>' + [['OT', e.ot, 1], ['PF', e.pf, -1], ['ESI', e.esi, -1], [t('Professional tax'), e.pt, -1], [t('Advance / uniform'), e.recovery, -1]].filter(function (x) { return +x[1]; }).map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td class="n">' + (x[2] < 0 ? '– ' : '') + A.inr(x[1]) + '</td></tr>'; }).join('') + '<tr class="b"><td>' + te('Estimated in hand') + '</td><td class="n">' + A.inr(e.net) + '</td></tr></table><p class="sub">' + te('Only an estimate from the days recorded till now. The payslip is final.') + '</p></div>' : '');
       $('#mon').onchange = function () { E.mon = this.value; $('#ep').innerHTML = A.spin; attendance().catch(A.err); };
       $$('[data-day]').forEach(function (b) { b.onclick = function () { var d = b.getAttribute('data-day'), x = (m.summary.days || {})[+d.slice(8)]; A.modal('<h2>' + esc(A.d(d)) + '</h2>' + A.dayInfo(x) + (d <= A.today() ? '<button class="btn" id="cor">' + te('Correct attendance') + '</button>' : '')); if ($('#cor')) $('#cor').onclick = function () { ask('Correct attendance', d, x); }; }; });
@@ -138,7 +141,7 @@
   }
 
   /* ---------- requests */
-  var reqTypes = function (r) { return [['Leave', '🌴'], ['Correct attendance', '🕘'], ['On duty', '🚌'], ['Late permission', '⏰']].concat(r && r.advance === 'Allowed' ? [['Advance', '₹']] : []).concat([['Ask for a document', '📄'], ['Change my details', '✏️'], ['Resignation', '👋']]); };
+  var reqTypes = function (r) { return [['Leave', 'leave', 'leave'], ['Correct attendance', 'fix', 'fix'], ['On duty', 'duty', 'att'], ['Late permission', 'late', 'doc']].concat(r && r.advance === 'Allowed' ? [['Advance', 'adv', 'adv']] : []).concat([['Ask for a document', 'doc', 'let'], ['Change my details', 'me', 'id'], ['Resignation', 'exit', 'exit']]); };
   var rqWire = function () { $$('[data-rq]').forEach(function (b) { b.onclick = function () { ask(b.getAttribute('data-rq')); }; }); };
   var FLD = [['phone', 'Mobile number'], ['email', 'E-mail for login'], ['bank', 'Bank name'], ['branch', 'Branch'], ['acct', 'Bank account number'], ['ifsc', 'IFSC code'], ['paddr', 'Permanent address'], ['caddr', 'Present address'], ['mail', 'E-mail'], ['uan', 'UAN'], ['esic', 'ESIC number'], ['marital', 'Marital status'], ['emergency', 'Emergency contact (name and mobile)']];
   A.fieldName = function (k) { return (FLD.filter(function (f) { return f[0] === k; })[0] || [k, k])[1]; };
@@ -160,8 +163,8 @@
   };
   function requests() {
     return Promise.all([A.run(A.sb.from('requests').select('*').eq('person_id', S.person.id).order('created_at', { ascending: false }).limit(50)), S.person.status === 'Left' ? null : monthOf(A.month())]).then(function (r) {
-      var tp = r[1] ? reqTypes(r[1].rules) : [['Ask for a document', '📄']];
-      $('#ep').innerHTML = '<div class="card"><h2>' + te('New request') + '</h2><div class="grid">' + tp.map(function (x) { return '<button class="tile" data-rq="' + x[0] + '"><i>' + x[1] + '</i>' + te(x[0]) + '</button>'; }).join('') + '</div></div><div class="card"><h2>' + te('My requests') + '</h2>' + (r[0].length ? r[0].map(function (q) {
+      var tp = r[1] ? reqTypes(r[1].rules) : [['Ask for a document', 'doc', 'let']];
+      $('#ep').innerHTML = '<div class="card"><h2>' + te('New request') + '</h2><div class="fgridx">' + tp.map(function (x) { return '<button class="fx1" data-rq="' + x[0] + '">' + fi(x[1], x[2]) + te(x[0]) + '</button>'; }).join('') + '</div></div><div class="card"><h2>' + te('My requests') + '</h2>' + (r[0].length ? r[0].map(function (q) {
         return '<div class="rq"><div><b>' + te(q.type) + '</b> ' + A.chip(q.status) + '<br><small>' + esc(A.reqLine(q)) + '</small>' + (q.reason ? '<br><small class="mut">' + esc(q.reason) + '</small>' : '') + (q.decisions || []).map(function (d) { return '<br><small>' + (d.ok ? '✔ ' : '✖ ') + esc(d.by) + (d.note ? ': ' + esc(d.note) : '') + '</small>'; }).join('') + (q.status === 'Pending' ? '<br><small class="mut">' + te('Waiting for') + ': ' + te(q.chain[q.step]) + '</small>' : '') + '</div>' + (q.status === 'Pending' ? '<button class="btn sec sm" data-can="' + q.id + '">' + te('Cancel') + '</button>' : '') + '</div>';
       }).join('') : '<p class="sub">' + te('Nothing sent yet.') + '</p>') + '</div>';
       rqWire(); $$('[data-can]').forEach(function (b) { b.onclick = function () { A.busy(b, A.rpc('request_cancel', { rid: b.getAttribute('data-can') })).then(employee, function () { }); }; });
@@ -171,8 +174,9 @@
   function payDocs() {
     return Promise.all([A.run(A.sb.from('issued_docs').select('*').eq('person_id', S.person.id).order('month', { ascending: false }).order('at', { ascending: false }).limit(200)), A.run(A.sb.from('offers').select('*').eq('status', 'Accepted').limit(5))]).then(function (r) {
       var all = r[0], ps = all.filter(function (d) { return d.type === 'Payslip'; }), ot = all.filter(function (d) { return d.type !== 'Payslip'; });
-      var line = function (d, i) { return '<div class="doc"><div class="ic up">' + (d.type === 'Payslip' ? '₹' : '📄') + '</div><div class="t"><b>' + esc(d.month ? A.monthName(d.month) : d.title) + '</b><small>' + esc(d.month ? d.title : A.d(d.at)) + '</small></div><button class="btn sm" data-od="' + i + '">' + te('Open') + '</button></div>'; };
-      $('#ep').innerHTML = '<div class="card"><h2>₹ ' + te('Payslips') + '</h2>' + (ps.length ? ps.map(function (d) { return line(d, all.indexOf(d)); }).join('') : '<p class="sub">' + te('Your payslips will appear here every month.') + '</p>') + '</div><div class="card"><h2>📄 ' + te('Letters') + '</h2>' + (ot.length || r[1].length ? ot.map(function (d) { return line(d, all.indexOf(d)); }).join('') + r[1].map(function (o, i) { return '<div class="doc"><div class="ic up">📄</div><div class="t"><b>' + esc(o.title) + '</b><small>' + te('Accepted') + ' ' + esc(A.d(o.answered_at)) + '</small></div><button class="btn sm" data-of="' + i + '">' + te('Open') + '</button></div>'; }).join('') : '<p class="sub">' + te('No letters yet.') + '</p>') + '</div>';
+      var line = function (d, i) { return '<div class="doc">' + fi(d.type === 'Payslip' ? 'pay' : 'let') + '<div class="t"><b>' + esc(d.month ? A.monthName(d.month) : d.title) + '</b><small>' + esc(d.month ? d.title : A.d(d.at)) + '</small></div><button class="btn sm" data-od="' + i + '">' + te('Open') + '</button></div>'; };
+      $('#ep').innerHTML = '<div class="card"><h2>' + fi('pay') + te('Payslips') + '</h2>' + (ps.length ? ps.map(function (d) { return line(d, all.indexOf(d)); }).join('') : '<p class="sub">' + te('Your payslips will appear here every month.') + '</p>') + '</div><div class="card" id="lets"><h2>' + fi('let') + te('Letters') + '</h2>' + (ot.length || r[1].length ? ot.map(function (d) { return line(d, all.indexOf(d)); }).join('') + r[1].map(function (o, i) { return '<div class="doc">' + fi('let') + '<div class="t"><b>' + esc(o.title) + '</b><small>' + te('Accepted') + ' ' + esc(A.d(o.answered_at)) + '</small></div><button class="btn sm" data-of="' + i + '">' + te('Open') + '</button></div>'; }).join('') : '<p class="sub">' + te('No letters yet.') + '</p>') + '</div>';
+      if (E.go === 'let') $('#lets').scrollIntoView({ block: 'center' }); E.go = '';
       $$('[data-od]').forEach(function (b) { b.onclick = function () { var d = all[+b.getAttribute('data-od')]; A.sb.rpc('doc_opened', { did: d.id }).then(function () { }); if (d.path) A.openFile(d.path, d.title); else A.showLetter(d, d.title); }; });
       $$('[data-of]').forEach(function (b) { b.onclick = function () { var o = r[1][+b.getAttribute('data-of')]; A.showLetter({ letter: o.letter, calc: o.calc, accepted: A.acceptedOf(o, S.person.name) }, o.title); }; });
     });
@@ -185,6 +189,7 @@
         '<div class="card"><h2>📎 ' + te('My documents') + '</h2>' + docsHtml(r[0].types, r[0].docs) + '</div>' + (co.support_phone || co.support_mail ? '<div class="card"><h2>' + te('Help') + '</h2><p>' + (co.support_phone ? '<a href="tel:' + esc(co.support_phone) + '">' + esc(co.support_phone) + '</a> ' : '') + (co.support_mail ? '<a href="mailto:' + esc(co.support_mail) + '">' + esc(co.support_mail) + '</a>' : '') + '</p></div>' : '') + A.langPick();
       docsWire(employee); A.langWire(employee);
       if ($('#idc')) $('#idc').onclick = function () { A.idCard(p, d && d.emergency); };
+      if (E.go === 'id' && $('#idc')) $('#idc').click(); E.go = '';
       if ($('#chg')) $('#chg').onclick = function () { ask('Change my details'); }; if ($('#fil')) $('#fil').onclick = function () { details({}).then(function (x) { if (x) employee(); }); };
     });
   }
