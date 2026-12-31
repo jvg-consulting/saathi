@@ -1,5 +1,5 @@
 // JVG Saathi – the app opens from the phone (no waiting for the internet). A new version gets a new number below: it is fetched quietly and used at the next opening.
-var CACHE = 'saathi-v8', V = '?v=8', FILES = ['./', 'app.css' + V, 'app.js' + V, 'config.js', 'icon-192.png', 'manifest.webmanifest'], LATER = ['lib/qrcode.js' + V, 'js/letters.js' + V];
+var CACHE = 'saathi-v9', V = '?v=9', FILES = ['./', 'app.css' + V, 'app.js' + V, 'config.js', 'icon-192.png', 'manifest.webmanifest'], LATER = ['lib/qrcode.js' + V, 'js/letters.js' + V];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })).then(function () { c.addAll(LATER).catch(function () { }); }); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^saathi-/.test(x) && x !== CACHE; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
